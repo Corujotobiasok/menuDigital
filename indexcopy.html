@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery • Menú</title>
+
+    <!-- Fuentes y Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="./assets/logoLocal.png" type="image/x-icon">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+
+    <!-- ESTILOS -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Montserrat", sans-serif;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+
+        .banner {
+            width: 100%;
+            height: 200px;
+            background: 
+                /* top */
+                linear-gradient(to bottom, rgba(0,0,0,0.6), transparent 40%),
+                /* bottom */
+                linear-gradient(to top, rgba(0,0,0,0.4), transparent 40%),
+                /* left */
+                linear-gradient(to right, rgba(0,0,0,0.2), transparent 40%),
+                /* right */
+                linear-gradient(to left, rgba(0,0,0,0.2), transparent 40%),
+                /* imagen */
+                url("./assets/bannerLocal.png");
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .bannerHeader {
+            width: 100%;
+            height: 40px;
+            transform: translateY(26px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bannerHeader-container {
+            display: flex;
+            justify-content: right;
+            align-items: center;
+            height: 40px;
+            width: 90%;
+        }
+
+        .bannerHeader-container a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 10px 14px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s all ease;
+            color: rgb(199, 199, 199);
+        }
+
+        .bannerHeader-container a i {
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transform: translateY(2px);
+        }
+        .bannerHeader-container a:hover {
+            color: white;
+        }
+
+        .logoContainer {
+            height: auto;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(118px);
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90px;
+            width: 90px;
+            border-radius: 100%;
+            border: 4px solid white;
+            overflow: hidden;
+        }
+
+        .logoContainer a img {
+            height: 120%;
+            width: auto;
+        }
+
+        .perfilContainer {
+            height: auto;
+            width: 100%;
+            padding-top: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .perfilNombre {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .perfilNombre h1 {
+            margin: 0;
+            font-weight: 600;    /* Máximo ancho */
+            text-align: center;
+            word-wrap: break-word; /* Permite cortar palabras largas */
+            overflow-wrap: break-word;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            font-size: 1.6rem;
+            width: 100%;
+        }
+
+        .perfilInfo {
+            height: auto;
+            width: 90%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .perfilInfo_data {
+            height: auto;
+            width: auto;
+            text-align: center;
+            margin: 2vh 0vh;
+        }
+
+        .perfilInfo_data h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .perfilInfo_data p {
+            margin: 0;
+            font-weight: 400;
+            color: rgb(66, 66, 66);
+            font-size: 0.8rem;
+        }
+
+        .perfil_btn {
+            width: 90%;
+            display: flex;
+            gap: 10px;              /* Espacio entre botones */
+            margin-bottom: 20px;
+        }
+
+        .perfil_btn a {
+            flex: 1;               /* Que se expandan */
+            text-align: center;    /* Para centrar texto */
+            padding: 14px 0;       /* Alto cómodo sin romper */
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s all ease;
+        }
+
+        .perfil_btn .btn1 {
+            background-color: black;
+            color: white;
+            border: 2px solid black;
+        }
+
+        .perfil_btn .btn2 {
+            background-color: white;
+            color: black;
+            border: 2px solid black;
+        }
+
+        .menu {
+            width: 90%;
+            margin: 0;
+        }
+
+        /* === TABS === */
+        .menuTabs {
+            width: 100%;
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 14px;
+            gap: 10px;
+            scrollbar-width: none;
+        }
+
+        .menuTabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .menuTabs .tab {
+            flex: 0 0 auto;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.06);
+            font-size: .85rem;
+            font-weight: 500;
+            color: rgb(70,70,70);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .menuTabs .tab.active {
+            background: black;
+            color: white;
+        }
+
+        /* === PANELS === */
+
+        .menuContent {
+            padding: 10px 14px;
+        }
+
+        .tabPanel {
+            display: none;
+        }
+
+        .tabPanel.active {
+            display: block;
+        }
+
+        /* === PRODUCT CARD === */
+        .productCard {
+            width: 100%;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.06);
+            cursor: pointer;
+        }
+
+        .productCard img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info h3 {
+            margin: 0;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .info p {
+            margin: 4px 0;
+            font-size: .77rem;
+            color: #666;
+        }
+
+        /* Precio + botón */
+        .priceAdd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .priceAdd span {
+            font-size: .95rem;
+            font-weight: 700;
+        }
+
+        .priceAdd button {
+            width: 28px;
+            height: 28px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        
+        /* CARRITO FLOAT */
+        .cartBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cartBtn i {
+            background: black;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .cartBtn span {
+            position: absolute;
+            top: -20px;
+            right: -8px;
+            background: red;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 12px; /* se ajusta según cantidad */
+            min-width: 20px; /* ancho mínimo */
+            height: 20px;    /* altura fija para que quede circular si es 1 dígito */
+            border-radius: 50%;
+            box-sizing: border-box;
+            white-space: nowrap; /* evita que el número se divida */
+        }
+
+        /* CARRITO MODAL */
+        .cartModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 9999;
+        }
+
+        .cartContent {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+        }
+
+        .cartItem {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cartFooter button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cartCheckoutBtn {
+            background: green;
+            color: white;
+        }
+
+        .cartCloseBtn {
+            background: #ddd;
+        }
+
+
+
+        footer {
+            width: 100%;
+            height: auto;
+            padding: 14px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        footer p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: rgb(100, 100, 100);
+        }
+        footer p a {
+            text-decoration: none;
+            color: rgb(250, 50, 50);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================== BANNER ================== -->
+    <section class="home">
+        <div class="banner">
+            <header class="bannerHeader">
+            </header>
+            <div class="logoContainer">
+                <a class="logo"><img src="./assets/logoLocal.png" id="localLogo"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== PERFIL ================== -->
+    <section class="perfilContainer">
+        <div class="perfilNombre">
+            <h1 id="localName">Nombre del local</h1>
+        </div>
+
+        <div class="perfilInfo">
+            <div class="perfilInfo_data">
+                <h2 id="followers">0</h2>
+                <p>Seguidores</p>
+            </div>
+            <div class="perfilInfo_data">
+                <h2 id="productsCount">0</h2>
+                <p>Productos</p>
+            </div>
+            <div class="perfilInfo_data">
+                <h2 id="rating">0</h2>
+                <p>Calificación</p>
+            </div>
+        </div>
+
+        <div class="perfil_btn">
+            <a class="btn1">Seguir</a>
+            <a class="btn2">Chat</a>
+        </div>
+    </section>
+
+    <!-- ================== MENÚ ================== -->
+    <section class="menu">
+        <div class="menuContainer">
+
+            <!-- TABS -->
+            <div class="menuTabs"></div>
+
+            <!-- CONTENIDO DE CATEGORÍAS -->
+            <div class="menuContent"></div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>Desarrollado por: <a href="">Corujotobiasok</a></p>
+    </footer>
+
+</div>
+
+<!-- ==================== BOTÓN FLOTANTE DEL CARRITO =================== -->
+<div class="cartBtn" onclick="window.location.href='carrito.html'">
+    <i class="fi fi-rr-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</div>
+
+<!-- ==================== SCRIPTS =================== -->
+<script src="scripts/cart.js"></script>
+<script src="scripts/index.js"></script>
+
+</body>
+</html>

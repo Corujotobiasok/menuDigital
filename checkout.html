@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finalizar Pedido • Delivery</title>
+<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="./assets/logoLocal.png" type="image/x-icon">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+    }
+    .container {
+        width: 100%;
+        max-width: 500px;
+        margin: 16px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.1);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: black;
+    }
+
+    /* BOTÓN DE ENVIAR */
+    .cartCheckoutBtn {
+        width: 100%;
+        padding: 16px;
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.2s ease;
+    }
+
+    .cartCheckoutBtn:hover {
+        background: #222;
+    }
+
+    /* TOTAL DEL CARRITO */
+    .cartTotal {
+        text-align: right;
+        font-weight: bold;
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+    /* PRODUCTOS RESUMEN */
+    .cartSummary {
+        margin-top: 10px;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+    }
+
+    .cartSummaryItem {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Finalizar pedido</h2>
+
+    <!-- RESUMEN DEL CARRITO -->
+    <div class="cartSummary" id="cartSummary"></div>
+    <div class="cartTotal" id="cartTotal"></div>
+
+    <label for="name">Tu nombre</label>
+    <input id="name" placeholder="Tu nombre">
+
+    <label for="ship">¿Cómo recibís tu pedido?</label>
+    <select id="ship">
+        <option value="Retiro">Retiro en el local</option>
+        <option value="Delivery">Delivery</option>
+    </select>
+
+    <label for="address">Dirección (si es delivery)</label>
+    <input id="address" placeholder="Calle y número">
+
+    <label for="pay">Medio de pago</label>
+    <select id="pay">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+    </select>
+
+    <button class="cartCheckoutBtn" onclick="sendWhatsapp()">Enviar pedido por WhatsApp</button>
+
+</div>
+
+<script>
+function getCart(){
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+/* Mostrar resumen del carrito */
+function loadCartSummary() {
+    const cart = getCart();
+    const summary = document.getElementById("cartSummary");
+    const totalEl = document.getElementById("cartTotal");
+    summary.innerHTML = "";
+    if(cart.length === 0){
+        summary.innerHTML = "<p>Tu carrito está vacío.</p>";
+        totalEl.textContent = "";
+        return;
+    }
+
+    let total = 0;
+    cart.forEach(item => {
+        const itemTotal = item.qty * item.price;
+        total += itemTotal;
+
+        const div = document.createElement("div");
+        div.className = "cartSummaryItem";
+        div.innerHTML = `<span>${item.qty}x ${item.title}</span><span>$${itemTotal.toFixed(2)}</span>`;
+        summary.appendChild(div);
+    });
+
+    totalEl.textContent = `Total: $${total.toFixed(2)}`;
+}
+/* Enviar pedido por WhatsApp */
+function sendWhatsapp() {
+    const name = document.getElementById("name").value.trim();
+    const ship = document.getElementById("ship").value;
+    const address = document.getElementById("address").value.trim();
+    const pay = document.getElementById("pay").value;
+
+    if (!name) {
+        alert("Por favor ingresa tu nombre.");
+        return;
+    }
+    if (ship === "Delivery" && !address) {
+        alert("Por favor ingresa la dirección para delivery.");
+        return;
+    }
+
+    let msg = "¡Hola! 👋 Quisiera hacer un pedido, por favor. 😊%0A%0A";
+    msg += "📝 DETALLE DEL PEDIDO:%0A";
+
+    getCart().forEach(p => {
+        msg += `• ${p.qty}x ${p.title} - $${(p.qty * p.price).toLocaleString()}%0A`;
+    });
+
+    msg += "%0A🚚 DATOS DE ENTREGA:%0A";
+    msg += `👤 Nombre: ${name}%0A`;
+    if (ship === "Delivery") {
+        msg += `📍 Dirección: ${address}%0A`;
+    } else {
+        msg += "📍 Retiro en el local%0A";
+    }
+    msg += `💳 Método de Pago: ${pay}%0A`;
+    msg += "¡Quedo atento a la confirmación! 📞✅%0A";
+    msg += "¡Muchas gracias! 🙏";
+
+    const phone = "5493487540797"; // Cambiar al número real
+    const url = `https://wa.me/${phone}?text=${msg}`;
+    window.open(url, "_blank");
+}
+
+/* Inicializar resumen */
+loadCartSummary();
+</script>
+
+</body>
+</html>

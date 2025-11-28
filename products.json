@@ -1,0 +1,116 @@
+{
+  "restaurant": {
+    "name": "Borcelle Burger",
+    "logo": "./assets/logoLocal.png",
+    "banner": "./assets/bannerLocal.png",
+    "followers": 234000,
+    "products_count": 50,
+    "rating": 4.6
+  },
+  "categories": [
+    {
+      "name": "Popular",
+      "slug": "popular",
+      "products": [
+        { "id": 1, "title": "Classic Burger", "desc": "Carne, cheddar, tomate y lechuga.", "price": 3500, "img": "./assets/products/burger.jpg" },
+        { "id": 2, "title": "Milanesa Napolitana", "desc": "Jamón, salsa y muzzarela.", "price": 4800, "img": "./assets/products/milanesa.jpg" },
+        { "id": 3, "title": "BBQ Bacon Burger", "desc": "Cheddar, panceta y salsa BBQ. Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam expedita molestiae dolore ipsum placeat modi harum laudantium eum libero ipsam, porro ut, deserunt, praesentium illum architecto? Quae blanditiis delectus molestiae?", "price": 4200, "img": "./assets/products/burger.jpg" },
+        { "id": 4, "title": "Papas Cheddar", "desc": "Papas fritas con queso cheddar y verdeo.", "price": 2300, "img": "./assets/products/fries.jpg" },
+        { "id": 5, "title": "Milkshake Oreo", "desc": "Helado vainilla, oreo y crema.", "price": 2900, "img": "./assets/products/milkshake.jpg" }
+      ]
+    },
+    {
+      "name": "Burgers",
+      "slug": "burgers",
+      "products": [
+        { "id": 6, "title": "Double Smash", "desc": "Doble carne smash, cheddar y pickles.", "price": 4600, "img": "./assets/products/burger.jpg" },
+        { "id": 7, "title": "Bacon & Egg", "desc": "Smash, panceta, cheddar y huevo.", "price": 4800, "img": "./assets/products/burger.jpg" },
+        { "id": 8, "title": "American Cheese Burger", "desc": "Smash simple y doble cheddar.", "price": 3900, "img": "./assets/products/burger.jpg" },
+        { "id": 9, "title": "Blue Cheese Burger", "desc": "Queso azul, cebolla caramelizada.", "price": 4900, "img": "./assets/products/burger.jpg" },
+        { "id": 10, "title": "Truffle Burger", "desc": "Trufa, provolone, rúcula.", "price": 5800, "img": "./assets/products/burger.jpg" },
+        { "id": 11, "title": "Mushroom Swiss", "desc": "Hongos, suizo y manteca.", "price": 4700, "img": "./assets/products/burger.jpg" },
+        { "id": 12, "title": "Crispy Onion Burger", "desc": "Cebolla crispy y BBQ.", "price": 4400, "img": "./assets/products/burger.jpg" },
+        { "id": 13, "title": "Hot Chili Burger", "desc": "Jalapeños y salsa picante.", "price": 4500, "img": "./assets/products/burger.jpg" },
+        { "id": 14, "title": "Italian Burger", "desc": "Provoleta, rúcula y pesto.", "price": 5100, "img": "./assets/products/burger.jpg" },
+        { "id": 15, "title": "Veggie Burger", "desc": "NotCo / garbanzos + lechuga.", "price": 4200, "img": "./assets/products/veggie.jpg" }
+      ]
+    },
+    {
+      "name": "Sandwiches",
+      "slug": "sandwich",
+      "products": [
+        { "id": 16, "title": "Lomito Completo", "desc": "Lechuga, tomate, jamón, queso y huevo.", "price": 5200, "img": "./assets/products/lomito.jpg" },
+        { "id": 17, "title": "Sandwich de Pollo Crispy", "desc": "Corteza especiada, mayo, pepinillos.", "price": 4300, "img": "./assets/products/chicken.jpg" },
+        { "id": 18, "title": "Philly Steak", "desc": "Carne salteada, pimientos y provolone.", "price": 5600, "img": "./assets/products/philly.jpg" },
+        { "id": 19, "title": "Grilled Cheese", "desc": "Quesos fundidos estilo diner.", "price": 2800, "img": "./assets/products/grilled.jpg" },
+        { "id": 20, "title": "Chicken Melt", "desc": "Pollo + cheddar derretido.", "price": 4500, "img": "./assets/products/chicken.jpg" }
+      ]
+    },
+    {
+      "name": "Acompañamientos",
+      "slug": "sides",
+      "products": [
+        { "id": 21, "title": "Papas Fritas", "desc": "Clásicas corte americano.", "price": 1800, "img": "./assets/products/fries.jpg" },
+        { "id": 22, "title": "Papas Borcelle", "desc": "Cheddar + panceta + verdeo.", "price": 3100, "img": "./assets/products/fries.jpg" },
+        { "id": 23, "title": "Onion Rings", "desc": "Aros de cebolla crunchy.", "price": 2600, "img": "./assets/products/onion.jpg" },
+        { "id": 24, "title": "Bastones de Muzzarella", "desc": "Mozzarella sticks + dip.", "price": 3500, "img": "./assets/products/sticks.jpg" },
+        { "id": 25, "title": "Chicken Tenders", "desc": "Tiras de pollo crispy.", "price": 3900, "img": "./assets/products/tenders.jpg" },
+        { "id": 26, "title": "Nachos Cheddar", "desc": "Nachos, queso y jalapeños.", "price": 3300, "img": "./assets/products/nachos.jpg" },
+        { "id": 27, "title": "Papas Truffle", "desc": "Aceite trufa y parmesano.", "price": 3700, "img": "./assets/products/fries.jpg" }
+      ]
+    },
+    {
+      "name": "Ensaladas",
+      "slug": "salads",
+      "products": [
+        { "id": 28, "title": "César", "desc": "Lechuga romana, pollo, croutons.", "price": 3800, "img": "./assets/products/salad.jpg" },
+        { "id": 29, "title": "Verde Simple", "desc": "Rúcula, tomate, zanahoria.", "price": 2800, "img": "./assets/products/salad.jpg" },
+        { "id": 30, "title": "Greek Salad", "desc": "Pepino, queso feta, aceitunas.", "price": 4200, "img": "./assets/products/salad.jpg" }
+      ]
+    },
+    {
+      "name": "Postres",
+      "slug": "desserts",
+      "products": [
+        { "id": 31, "title": "Brownie con Helado", "desc": "Doble chocolate.", "price": 3000, "img": "./assets/products/dessert.jpg" },
+        { "id": 32, "title": "Cheesecake", "desc": "Clásico NY style.", "price": 3100, "img": "./assets/products/dessert.jpg" },
+        { "id": 33, "title": "Banana Split", "desc": "Helado mix + chocolate.", "price": 2900, "img": "./assets/products/dessert.jpg" },
+        { "id": 34, "title": "Helado Simple", "desc": "Vainilla / chocolate.", "price": 1800, "img": "./assets/products/dessert.jpg" }
+      ]
+    },
+    {
+      "name": "Milkshakes",
+      "slug": "shakes",
+      "products": [
+        { "id": 35, "title": "Shake Oreo", "desc": "Clásico.", "price": 2900, "img": "./assets/products/milkshake.jpg" },
+        { "id": 36, "title": "Shake Chocolate", "desc": "Cacao premium.", "price": 2800, "img": "./assets/products/milkshake.jpg" },
+        { "id": 37, "title": "Shake Dulce de Leche", "desc": "Estilo argentino.", "price": 2900, "img": "./assets/products/milkshake.jpg" },
+        { "id": 38, "title": "Shake Frutilla", "desc": "Natural.", "price": 2800, "img": "./assets/products/milkshake.jpg" },
+        { "id": 39, "title": "Shake Borcelle", "desc": "Helado vainilla + Nutella.", "price": 3200, "img": "./assets/products/milkshake.jpg" }
+      ]
+    },
+    {
+      "name": "Bebidas",
+      "slug": "drinks",
+      "products": [
+        { "id": 40, "title": "Coca Cola", "desc": "500ml", "price": 1500, "img": "./assets/products/drink.jpg" },
+        { "id": 41, "title": "Sprite", "desc": "500ml", "price": 1500, "img": "./assets/products/drink.jpg" },
+        { "id": 42, "title": "Fanta", "desc": "500ml", "price": 1500, "img": "./assets/products/drink.jpg" },
+        { "id": 43, "title": "Agua", "desc": "Mineral 500ml", "price": 1200, "img": "./assets/products/drink.jpg" },
+        { "id": 44, "title": "Limonada", "desc": "Casera.", "price": 2200, "img": "./assets/products/drink.jpg" }
+      ]
+    },
+    {
+      "name": "Combos",
+      "slug": "combos",
+      "products": [
+        { "id": 45, "title": "Combo Classic", "desc": "Classic + Papas + Coca.", "price": 5800, "img": "./assets/products/combo.jpg" },
+        { "id": 46, "title": "Combo Double", "desc": "Double Smash + Papas + Bebida.", "price": 6900, "img": "./assets/products/combo.jpg" },
+        { "id": 47, "title": "Combo Crispy", "desc": "Chicken Crispy + Papas + Bebida.", "price": 6400, "img": "./assets/products/combo.jpg" },
+        { "id": 48, "title": "Combo Veggie", "desc": "Veggie + Papas + Bebida.", "price": 6100, "img": "./assets/products/combo.jpg" },
+        { "id": 49, "title": "Combo Familiar", "desc": "2 burgers + Papas XL + 2 bebidas.", "price": 9800, "img": "./assets/products/combo.jpg" },
+        { "id": 50, "title": "Combo Deluxe", "desc": "Burger premium + Papas Trufa + Shake.", "price": 8900, "img": "./assets/products/combo.jpg" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery • Menú</title>
+
+  <!-- Fuentes e iconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+  <link rel="shortcut icon" href="./assets/logoLocal.png" type="image/x-icon">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Montserrat", sans-serif;
+      display: flex;
+      justify-content: center;
+      background: #f5f5f5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 16px;
+    }
+
+    .header {
+      width: 100%;
+      height: 60px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .headerContainer {
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .headerContainer h4 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .headerContainer h4 i {
+      font-size: 1.2rem;
+      display: inline-block;
+      transform: translateY(2px);
+      cursor: pointer;
+    }
+
+    #flecha-hero {
+      cursor: pointer;
+      font-size: 1.6rem;
+      display: inline-block;
+      transform: translateY(4px);
+      color: black;
+    }
+
+    .product-detail {
+      background: #fff;
+      margin-top: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #productImage {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 4px 8px;
+      width: 98%; /* Ocupa casi todo el ancho */
+      max-width: 500px;
+    }
+
+    .qty-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-buttons button {
+      border: none;
+      border-radius: 100%;
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .qty-display {
+      width: 32px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    label {
+        align-self: flex-start;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    textarea {
+      width: 98%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      font-family: "Montserrat", sans-serif;
+      resize: vertical;
+    }
+
+    #addCartBtn {
+      width: calc(100% + 12px);
+      margin: 0;
+      margin-left: -6px;
+      height: 50px;
+      background-color: #e91e1e;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="headerContainer">
+        <a href="index.html"><i id="flecha-hero" class="fi fi-rr-arrow-small-left"></i></a>
+        <h4>Detalles</h4>
+        <h4><i class="fi fi-rr-shopping-cart"></i></h4>
+      </div>
+    </header>
+
+    <div class="product-detail">
+      <img id="productImage" src="" alt="Imagen del producto">
+      <div style="padding:16px;" id="productInfo">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get("id"));
+
+      const res = await fetch("products.json");
+      const data = await res.json();
+
+      let prod;
+      data.categories.forEach(cat => {
+        cat.products.forEach(p => {
+          if (p.id === id) prod = p;
+        });
+      });
+
+      if (!prod) {
+        document.getElementById("productInfo").innerHTML = "<p>Producto no encontrado</p>";
+        return;
+      }
+
+      document.getElementById("productImage").src = prod.img;
+      document.getElementById("productImage").alt = prod.title;
+
+      document.getElementById("productInfo").innerHTML = `
+        <h2 style="margin:0 0 8px 0;">${prod.title}</h2>
+        <h3 style="margin:0 0 16px 0; color:#e91e1e;">$${prod.price}</h3>
+        <p style="margin:0 0 16px 0; color:#555;">${prod.desc}</p>
+
+        <div class="input-group">
+          <div class="qty-selector">
+            <span>Cantidad</span>
+            <div class="qty-buttons">
+              <button id="decreaseQty">-</button>
+              <div class="qty-display" id="qtyValue">1</div>
+              <button id="increaseQty">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="note">Notas para el pedido:</label>
+          <textarea id="note" placeholder="Ej: sin lechuga, doble queso" rows="3"></textarea>
+        </div>
+
+        <button id="addCartBtn">Agregar al carrito</button>
+      `;
+
+      let qty = 1;
+      const qtyDisplay = document.getElementById("qtyValue");
+
+      document.getElementById("increaseQty").onclick = () => {
+        qty++;
+        qtyDisplay.textContent = qty;
+      };
+
+      document.getElementById("decreaseQty").onclick = () => {
+        if (qty > 1) qty--;
+        qtyDisplay.textContent = qty;
+      };
+
+      document.getElementById("addCartBtn").onclick = () => {
+        const note = document.getElementById("note").value || "";
+        addToCart(prod, qty, note);
+        window.location.href = "index.html";
+      };
+    }
+
+    function addToCart(prod, qty = 1, note = "") {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(p => p.id === prod.id && p.note === note);
+
+      if (existing) existing.qty += qty;
+      else cart.push({ ...prod, qty: qty, note: note });
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    loadDetail();
+  </script>
+</body>
+</html>
